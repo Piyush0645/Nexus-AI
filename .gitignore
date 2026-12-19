@@ -1,0 +1,47 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node.js
+node_modules/
+dist/
+build/
+.vite/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Deployment
+.vercel/
+
+# Temporary files
+uploads/
+temp/
+.cache/
+
+# Backup files
+*.bak
+*.backup
+
+# Local AI model files
+*.safetensors
+*.pt
+*.pth

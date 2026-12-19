@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+google-genai
+groq
+python-dotenv
+requests
+python-multipart
+pillow
+pymupdf
+numpy
+sentence-transformers
+pymongo
+dnspython
+certifi
+pwdlib[argon2]
+PyJWT
+email-validator
