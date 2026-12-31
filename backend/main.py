@@ -1,3 +1,4 @@
+
 import os
 from dotenv import load_dotenv
 from security_middleware import SecurityMiddleware
@@ -49,7 +50,7 @@ document_lock = Lock()
 rag_lock = Lock()
 
 
-# CORS
+# CORS CONFIGURATION
 allowed_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -57,6 +58,7 @@ allowed_origins = [
     "http://127.0.0.1:4173",
 ]
 
+# Add production frontend URL from Render environment
 allowed_origins.extend(
     origin.strip().rstrip("/")
     for origin in os.getenv("FRONTEND_ORIGIN", "").split(",")
@@ -76,12 +78,12 @@ app.add_middleware(
 )
 
 
-# Register routers
+# REGISTER ROUTERS
 app.include_router(auth_router)
 app.include_router(conversation_router)
 
 
-# Request models
+# REQUEST MODELS
 class ChatMessage(BaseModel):
 
     role: Literal["user", "assistant"]
@@ -122,7 +124,7 @@ class PDFQuestion(BaseModel):
     )
 
 
-# Public home endpoint
+# HOME ENDPOINT
 @app.get("/")
 def home():
 
@@ -133,7 +135,7 @@ def home():
     }
 
 
-# Public health endpoint
+# HEALTH ENDPOINT
 @app.get("/health")
 def health():
 
@@ -142,7 +144,7 @@ def health():
     }
 
 
-# Protected text chat
+# TEXT CHAT
 @app.post("/chat")
 def chat(
     request: ChatRequest,
@@ -207,7 +209,7 @@ def chat(
     )
 
 
-# Protected image generation
+# IMAGE GENERATION
 @app.post("/generate-image")
 def create_image(
     request: ImageRequest,
@@ -237,7 +239,7 @@ def create_image(
         )
 
 
-# Protected image understanding
+# IMAGE UNDERSTANDING
 @app.post("/analyze-image")
 def understand_image(
     file: UploadFile = File(...),
@@ -312,7 +314,7 @@ def understand_image(
         file.file.close()
 
 
-# Protected PDF upload
+# PDF UPLOAD
 @app.post("/upload-pdf")
 def upload_pdf(
     file: UploadFile = File(...),
@@ -400,7 +402,7 @@ def upload_pdf(
         file.file.close()
 
 
-# Protected PDF questions
+# ASK PDF
 @app.post("/ask-pdf")
 def ask_pdf(
     request: PDFQuestion,
@@ -463,7 +465,7 @@ def ask_pdf(
         )
 
 
-# Protected PDF removal
+# REMOVE PDF
 @app.delete("/document/{document_id}")
 def remove_document(
     document_id: str,
